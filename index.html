@@ -1,0 +1,574 @@
+https://exrtszwgvqlfirbcemqv.supabase.co
+
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Minha Biblioteca</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+  :root {
+    --papel: #f4ecd8;
+    --madeira: #3e2723;
+    --madeira-clara: #5d4037;
+    --dourado: #c9a227;
+    --bordo: #6d1a1a;
+    --tinta: #2b2118;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: Georgia, 'Times New Roman', serif;
+    margin: 0;
+    padding: 0;
+    background: var(--papel);
+    background-image: radial-gradient(circle at top, #fbf6e9 0%, #e8dcc2 100%);
+    color: var(--tinta);
+  }
+
+  header.hero {
+    position: relative;
+    background:
+      linear-gradient(rgba(62,39,35,0.86), rgba(93,64,55,0.86)),
+      url('https://exrtszwgvqlfirbcemqv.supabase.co/storage/v1/object/public/imagens_biblioteca/marx.jpg'),
+      url('https://exrtszwgvqlfirbcemqv.supabase.co/storage/v1/object/public/imagens_biblioteca/Engels.jpg'),
+      url('https://exrtszwgvqlfirbcemqv.supabase.co/storage/v1/object/public/imagens_biblioteca/lenin.jpg'),
+      url('https://exrtszwgvqlfirbcemqv.supabase.co/storage/v1/object/public/imagens_biblioteca/rosa.jpg'),
+      url('https://exrtszwgvqlfirbcemqv.supabase.co/storage/v1/object/public/imagens_biblioteca/brito.jpg'),
+      url('https://exrtszwgvqlfirbcemqv.supabase.co/storage/v1/object/public/imagens_biblioteca/machado.avif');
+    background-repeat: no-repeat;
+    background-position: center, 2% 35%, 20% 35%, 38% 35%, 56% 35%, 74% 35%, 96% 35%;
+    background-size: cover, 150px auto, 150px auto, 150px auto, 150px auto, 150px auto, 150px auto;
+    border-bottom: 4px solid var(--dourado);
+    padding: 28px 16px 22px;
+    text-align: center;
+    color: #f4ecd8;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  }
+  header.hero h1 {
+    margin: 0 0 6px;
+    font-size: 1.9rem;
+    letter-spacing: 1px;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.6);
+    position: relative;
+  }
+  header.hero p {
+    margin: 0;
+    font-style: italic;
+    color: #e8dcc2;
+    font-size: 0.95rem;
+    position: relative;
+  }
+
+  .estante {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 6px;
+    padding: 20px 12px 0;
+    margin: 0 auto;
+    max-width: 900px;
+    overflow-x: auto;
+  }
+  .lombada {
+    width: 38px;
+    min-height: 160px;
+    border-radius: 4px 4px 0 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 2px;
+    box-shadow: inset -3px 0 6px rgba(0,0,0,0.25), 2px 2px 6px rgba(0,0,0,0.35);
+    flex-shrink: 0;
+  }
+  .lombada span {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-size: 0.66rem;
+    font-weight: bold;
+    color: #fdf6e3;
+    text-align: center;
+    line-height: 1.1;
+    letter-spacing: 0.5px;
+  }
+  .prateleira {
+    max-width: 900px;
+    height: 16px;
+    margin: 0 auto 24px;
+    background: linear-gradient(180deg, var(--madeira-clara), var(--madeira));
+    border-top: 3px solid var(--dourado);
+    border-radius: 2px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.35);
+  }
+
+  main { max-width: 960px; margin: 0 auto; padding: 0 16px 40px; }
+  .tabs { display: flex; gap: 8px; margin: 16px 0; flex-wrap: wrap; }
+  .tab {
+    padding: 8px 18px;
+    border: 1px solid var(--madeira);
+    background: #fffaf0;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.9rem;
+    color: var(--madeira);
+  }
+  .tab.active { background: var(--bordo); color: #fffaf0; border-color: var(--bordo); }
+  input, button, select, textarea {
+    font-family: inherit;
+    font-size: 0.95rem;
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: 1px solid #b8a98a;
+    background: #fffdf7;
+    color: var(--tinta);
+  }
+  button { background: var(--bordo); color: #fffaf0; border: none; cursor: pointer; }
+  button:hover { background: #8a2222; }
+  button.secondary { background: #d9cbb0; color: var(--tinta); }
+  button.small { padding: 4px 8px; font-size: 0.8rem; }
+  .search-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .search-grid .full { grid-column: 1 / -1; display: flex; gap: 8px; }
+  .search-grid .full input { flex: 1; }
+  .field-label { font-size: 0.78rem; color: #5a4a3a; display: block; margin-bottom: 2px; }
+  .card {
+    background: #fffdf7;
+    border: 1px solid #d8c9a8;
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 5px rgba(62,39,35,0.12);
+  }
+  .card h3 { margin: 0 0 8px; font-size: 1.05rem; color: var(--bordo); }
+  .meta { font-size: 0.85rem; color: #5a4a3a; margin: 2px 0; }
+  .tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+  .tag { background: #efe2c4; color: #5d4037; padding: 2px 8px; border-radius: 12px; font-size: 0.75rem; }
+  .empty { text-align: center; color: #7a6a5a; padding: 32px; font-style: italic; }
+  .form-row { display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; align-items: center; }
+  .form-row label { font-size: 0.85rem; color: #5a4a3a; min-width: 100px; }
+  .form-row input, .form-row select { flex: 1; min-width: 180px; }
+  .overdue { border-left: 4px solid var(--bordo); }
+  #loading { text-align: center; color: #7a6a5a; padding: 16px; }
+  .success-msg { background: #dff0d8; color: #2f5d2f; padding: 12px; border-radius: 8px; margin-bottom: 12px; border: 1px solid #a8d08d; }
+  .error-msg { background: #f8d7da; color: #7a1f24; padding: 12px; border-radius: 8px; margin-bottom: 12px; border: 1px solid #e6a0a6; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <h1>📚 Minha Biblioteca</h1>
+  <p>Um acervo doméstico de ideias, letras e revoluções</p>
+</header>
+
+<div class="estante">
+  <div class="lombada" style="background:#6d1a1a;"><span>O Capital — Marx</span></div>
+  <div class="lombada" style="background:#3e2723;"><span>A Ideologia Alemã — Marx</span></div>
+  <div class="lombada" style="background:#8b3a1a;"><span>O Estado e a Revolução — Lênin</span></div>
+  <div class="lombada" style="background:#4a5d23;"><span>Que Fazer? — Lênin</span></div>
+  <div class="lombada" style="background:#7a1f3d;"><span>Reforma Social ou Revolução? — Rosa Luxemburgo</span></div>
+  <div class="lombada" style="background:#2f4f4f;"><span>Memórias Póstumas de Brás Cubas — Machado de Assis</span></div>
+  <div class="lombada" style="background:#5a3e2b;"><span>Dom Casmurro — Machado de Assis</span></div>
+</div>
+<div class="prateleira"></div>
+
+<main>
+<div class="tabs">
+  <button class="tab active" data-tab="buscar">Buscar</button>
+  <button class="tab" data-tab="emprestimos">Empréstimos</button>
+  <button class="tab" data-tab="atrasados">Atrasados</button>
+  <button class="tab" data-tab="cadastrar">Cadastrar</button>
+</div>
+
+<div id="tab-buscar">
+  <div class="search-grid">
+    <div class="full">
+      <input id="search-input" placeholder="Buscar por título (ou qualquer campo)...">
+      <button id="search-btn">Buscar</button>
+    </div>
+    <div>
+      <label class="field-label" for="filter-autor">Autor</label>
+      <input id="filter-autor" placeholder="Ex.: Marx ou Greg Palast">
+    </div>
+    <div>
+      <label class="field-label" for="filter-editora">Editora</label>
+      <input id="filter-editora" placeholder="Ex.: Boitempo">
+    </div>
+    <div>
+      <label class="field-label" for="filter-tema">Tema</label>
+      <input id="filter-tema" placeholder="Ex.: Filosofia">
+    </div>
+    <div>
+      <label class="field-label" for="filter-ano">Ano</label>
+      <input id="filter-ano" placeholder="Ex.: 2013">
+    </div>
+    <div>
+      <label class="field-label" for="filter-modo">Modo do campo principal</label>
+      <select id="filter-modo">
+        <option value="qualquer">Qualquer campo</option>
+        <option value="titulo">Somente título</option>
+      </select>
+    </div>
+  </div>
+  <div id="search-results"></div>
+</div>
+
+<div id="tab-emprestimos" style="display:none">
+  <div class="card">
+    <h3>Registrar novo empréstimo</h3>
+    <div class="form-row">
+      <input id="emp-volume" placeholder="ID do volume" type="number">
+      <input id="emp-pessoa" placeholder="Nome de quem pegou">
+      <input id="emp-saida" type="date">
+      <input id="emp-prev" type="date">
+    </div>
+    <button id="emp-add">Registrar</button>
+  </div>
+  <div id="emp-list"></div>
+</div>
+
+<div id="tab-atrasados" style="display:none"><div id="atrasados-list"></div></div>
+
+<div id="tab-cadastrar" style="display:none">
+  <div class="card">
+    <h3>Cadastrar novo livro/volume</h3>
+    <div id="cad-msg"></div>
+    <div class="form-row"><label>Título</label><input id="cad-titulo" placeholder="Título do livro ou texto principal"></div>
+    <div class="form-row"><label>Autor(es)</label><input id="cad-autores" placeholder="Separados por ; (ex.: MARX, Karl; ENGELS, Friedrich)"></div>
+    <div class="form-row"><label>Tradutor(es)</label><input id="cad-tradutores" placeholder="Separados por ; (opcional)"></div>
+    <div class="form-row"><label>Edição</label><input id="cad-edicao" placeholder="Ex.: 1. ed."></div>
+    <div class="form-row"><label>Cidade</label><input id="cad-cidade" placeholder="Ex.: São Paulo"></div>
+    <div class="form-row"><label>Editora</label><input id="cad-editora" placeholder="Ex.: Boitempo"></div>
+    <div class="form-row"><label>Ano</label><input id="cad-ano" placeholder="Ex.: 2013"></div>
+    <div class="form-row"><label>Coleção</label><input id="cad-colecao" placeholder="Opcional"></div>
+    <div class="form-row"><label>Tema geral</label><input id="cad-tema-geral" placeholder="Ex.: Filosofia"></div>
+    <div class="form-row"><label>Temas específicos</label><input id="cad-temas-esp" placeholder="Separados por ; (opcional)"></div>
+    <div class="form-row"><label>Formato</label>
+      <select id="cad-formato">
+        <option value="Livro">Livro</option>
+        <option value="Vinil">Vinil</option>
+        <option value="CD">CD</option>
+        <option value="Digital">Digital</option>
+        <option value="Revista">Revista</option>
+        <option value="Cópia encadernada">Cópia encadernada</option>
+        <option value="Cópia não encadernada">Cópia não encadernada</option>
+        <option value="Outro">Outro</option>
+      </select>
+    </div>
+    <button id="cad-save">Cadastrar livro</button>
+  </div>
+</div>
+</main>
+
+<script>
+const SUPABASE_URL = 'https://exrtszwgvqlfirbcemqv.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_yI9zuvijhazKPFg9r88NFw_qEWKzezk';
+const { createClient } = supabase;
+const sb = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+let currentTab = 'buscar';
+
+document.querySelectorAll('.tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentTab = btn.dataset.tab;
+    document.querySelectorAll('[id^="tab-"]').forEach(d => d.style.display = 'none');
+    document.getElementById('tab-' + currentTab).style.display = 'block';
+    if (currentTab === 'emprestimos') loadEmprestimos();
+    if (currentTab === 'atrasados') loadAtrasados();
+  });
+});
+
+// ---------- BUSCA COM FILTROS (CORRIGIDA) ----------
+async function search() {
+  const q = document.getElementById('search-input').value.trim();
+  const autor = document.getElementById('filter-autor').value.trim();
+  const editora = document.getElementById('filter-editora').value.trim();
+  const tema = document.getElementById('filter-tema').value.trim();
+  const ano = document.getElementById('filter-ano').value.trim();
+  const modo = document.getElementById('filter-modo').value;
+
+  const box = document.getElementById('search-results');
+  box.innerHTML = '<div id="loading">Buscando...</div>';
+
+  if (!q && !autor && !editora && !tema && !ano) {
+    box.innerHTML = '<div class="empty">Digite ao menos um filtro (título, autor, editora, tema ou ano).</div>';
+    return;
+  }
+
+  try {
+    let idsPermitidos = null;
+
+    // 1. Filtro por AUTOR (partes do nome em qualquer ordem)
+    if (autor) {
+      const partes = autor.split(/[,\s]+/).filter(Boolean);
+      let pessoasQuery = sb.from('pessoas').select('id');
+      for (const parte of partes) {
+        pessoasQuery = pessoasQuery.ilike('nome', `%${parte}%`);
+      }
+      const { data: pessoas, error: e2 } = await pessoasQuery;
+      if (e2) throw e2;
+
+      const pids = (pessoas || []).map(p => p.id);
+      let idsPorAutor = new Set();
+      if (pids.length) {
+        for (let i = 0; i < pids.length; i += 100) {
+          const bloco = pids.slice(i, i + 100);
+          const { data: tp, error: e3 } = await sb.from('textos_pessoas')
+            .select('texto_id').in('pessoa_id', bloco);
+          if (e3) throw e3;
+          (tp || []).forEach(x => idsPorAutor.add(x.texto_id));
+        }
+      }
+      idsPermitidos = idsPorAutor;
+    }
+
+    // 2. Filtro por TEMA
+    if (tema) {
+      const { data: temas, error: e4 } = await sb.from('temas')
+        .select('texto_id').ilike('tema', `%${tema}%`);
+      if (e4) throw e4;
+      const idsPorTema = new Set((temas || []).map(x => x.texto_id));
+      if (idsPermitidos === null) {
+        idsPermitidos = idsPorTema;
+      } else {
+        idsPermitidos = new Set([...idsPermitidos].filter(id => idsPorTema.has(id)));
+      }
+    }
+
+    // 3. Consulta final em textos
+    if (idsPermitidos !== null) {
+      const lista = [...idsPermitidos];
+      if (!lista.length) {
+        box.innerHTML = '<div class="empty">Nenhum resultado com esses filtros.</div>';
+        return;
+      }
+      let textosFinais = [];
+      for (let i = 0; i < lista.length; i += 200) {
+        const bloco = lista.slice(i, i + 200);
+        let qBloco = sb.from('textos')
+          .select('id, titulo, editora, ano, volume_id, tema_geral')
+          .in('id', bloco);
+        if (q) {
+          if (modo === 'titulo') qBloco = qBloco.ilike('titulo', `%${q}%`);
+          else qBloco = qBloco.or(`titulo.ilike.%${q}%,editora.ilike.%${q}%,tema_geral.ilike.%${q}%`);
+        }
+        if (editora) qBloco = qBloco.ilike('editora', `%${editora}%`);
+        if (ano) qBloco = qBloco.ilike('ano', `%${ano}%`);
+        const { data, error } = await qBloco;
+        if (error) throw error;
+        textosFinais = textosFinais.concat(data || []);
+      }
+      renderResultados(textosFinais, box);
+      return;
+    }
+
+    // 4. Sem filtro de autor/tema
+    let textosQuery = sb.from('textos').select('id, titulo, editora, ano, volume_id, tema_geral');
+    if (q) {
+      if (modo === 'titulo') textosQuery = textosQuery.ilike('titulo', `%${q}%`);
+      else textosQuery = textosQuery.or(`titulo.ilike.%${q}%,editora.ilike.%${q}%,tema_geral.ilike.%${q}%`);
+    }
+    if (editora) textosQuery = textosQuery.ilike('editora', `%${editora}%`);
+    if (ano) textosQuery = textosQuery.ilike('ano', `%${ano}%`);
+
+    const { data: textosBase, error: e1 } = await textosQuery.limit(200);
+    if (e1) throw e1;
+    renderResultados(textosBase || [], box);
+
+  } catch (err) {
+    box.innerHTML = '<div class="empty">Erro na busca. Verifique as permissões (RLS) no Supabase.</div>';
+    console.error(err);
+  }
+}
+
+async function renderResultados(lista, box) {
+  if (!lista.length) {
+    box.innerHTML = '<div class="empty">Nenhum resultado com esses filtros.</div>';
+    return;
+  }
+  box.innerHTML = '';
+  const limite = 100;
+  for (const t of lista.slice(0, limite)) {
+    const { data: rels } = await sb.from('textos_pessoas')
+      .select('papel, pessoas(nome)').eq('texto_id', t.id);
+    const autores = (rels || []).filter(r => r.papel === 'autor').map(r => r.pessoas?.nome).filter(Boolean);
+    const tradutores = (rels || []).filter(r => r.papel === 'tradutor').map(r => r.pessoas?.nome).filter(Boolean);
+    const { data: temasTxt } = await sb.from('temas').select('tema').eq('texto_id', t.id);
+
+    const div = document.createElement('div');
+    div.className = 'card';
+    div.innerHTML = `
+      <h3>${t.titulo || '(sem título)'}</h3>
+      ${autores.length ? `<div class="meta"><strong>Autor(es):</strong> ${autores.join('; ')}</div>` : ''}
+      ${tradutores.length ? `<div class="meta"><strong>Tradutor(es):</strong> ${tradutores.join('; ')}</div>` : ''}
+      ${t.editora ? `<div class="meta"><strong>Editora:</strong> ${t.editora}${t.ano ? ', ' + t.ano : ''}</div>` : ''}
+      ${t.tema_geral ? `<div class="meta"><strong>Tema geral:</strong> ${t.tema_geral}</div>` : ''}
+      <div class="meta"><strong>Volume ID:</strong> ${t.volume_id} — <strong>Texto ID:</strong> ${t.id}</div>
+      <div class="tags">${(temasTxt || []).map(x => `<span class="tag">${x.tema}</span>`).join('')}</div>`;
+    box.appendChild(div);
+  }
+  if (lista.length > limite) {
+    const more = document.createElement('div');
+    more.className = 'empty';
+    more.textContent = `Mostrando ${limite} de ${lista.length} resultados. Refine os filtros.`;
+    box.appendChild(more);
+  }
+}
+
+document.getElementById('search-btn').addEventListener('click', search);
+document.getElementById('search-input').addEventListener('keydown', e => { if (e.key === 'Enter') search(); });
+['filter-autor','filter-editora','filter-tema','filter-ano'].forEach(id => {
+  document.getElementById(id).addEventListener('keydown', e => { if (e.key === 'Enter') search(); });
+});
+
+// EMPRÉSTIMOS
+async function loadEmprestimos() {
+  const box = document.getElementById('emp-list');
+  box.innerHTML = '<div id="loading">Carregando...</div>';
+  const { data, error } = await sb.from('emprestimos').select('*').is('data_retorno', null).order('data_saida', { ascending: false });
+  if (error) { box.innerHTML = '<div class="empty">Erro ao carregar empréstimos.</div>'; console.error(error); return; }
+  if (!data.length) { box.innerHTML = '<div class="empty">Nenhum empréstimo ativo.</div>'; return; }
+  box.innerHTML = '';
+  for (const e of data) {
+    const { data: vol } = await sb.from('volumes').select('titulo_volume').eq('id', e.volume_id).single();
+    const titulo = vol?.titulo_volume || `Volume ${e.volume_id}`;
+    const div = document.createElement('div'); div.className = 'card';
+    div.innerHTML = `
+      <h3>${titulo}</h3>
+      <div class="meta"><strong>Volume ID:</strong> ${e.volume_id}</div>
+      <div class="meta"><strong>Pessoa:</strong> ${e.pessoa || '-'}</div>
+      <div class="meta"><strong>Saída:</strong> ${e.data_saida || '-'} | <strong>Previsão:</strong> ${e.data_prevista_retorno || '-'}</div>
+      <button class="small" onclick="devolver(${e.id})">Marcar como devolvido</button>`;
+    box.appendChild(div);
+  }
+}
+async function devolver(id) {
+  if (!confirm('Marcar como devolvido hoje?')) return;
+  const hoje = new Date().toISOString().slice(0, 10);
+  const { error } = await sb.from('emprestimos').update({ data_retorno: hoje }).eq('id', id);
+  if (error) { alert('Erro: ' + error.message); return; }
+  loadEmprestimos();
+}
+document.getElementById('emp-add').addEventListener('click', async () => {
+  const volume_id = parseInt(document.getElementById('emp-volume').value);
+  const pessoa = document.getElementById('emp-pessoa').value.trim();
+  const data_saida = document.getElementById('emp-saida').value || new Date().toISOString().slice(0, 10);
+  const data_prevista_retorno = document.getElementById('emp-prev').value || null;
+  if (!volume_id || !pessoa) { alert('Preencha o ID do volume e o nome da pessoa.'); return; }
+  const { error } = await sb.from('emprestimos').insert({ volume_id, pessoa, data_saida, data_prevista_retorno });
+  if (error) { alert('Erro: ' + error.message); return; }
+  document.getElementById('emp-volume').value = '';
+  document.getElementById('emp-pessoa').value = '';
+  document.getElementById('emp-saida').value = '';
+  document.getElementById('emp-prev').value = '';
+  loadEmprestimos();
+});
+
+// ATRASADOS
+async function loadAtrasados() {
+  const box = document.getElementById('atrasados-list');
+  box.innerHTML = '<div id="loading">Carregando...</div>';
+  const hoje = new Date().toISOString().slice(0, 10);
+  const { data, error } = await sb.from('emprestimos').select('*').is('data_retorno', null).lt('data_prevista_retorno', hoje);
+  if (error) { box.innerHTML = '<div class="empty">Erro ao carregar.</div>'; return; }
+  if (!data.length) { box.innerHTML = '<div class="empty">Nenhum atraso. 🎉</div>'; return; }
+  box.innerHTML = '';
+  for (const e of data) {
+    const { data: vol } = await sb.from('volumes').select('titulo_volume').eq('id', e.volume_id).single();
+    const div = document.createElement('div'); div.className = 'card overdue';
+    div.innerHTML = `
+      <h3>${vol?.titulo_volume || 'Volume ' + e.volume_id}</h3>
+      <div class="meta"><strong>Pessoa:</strong> ${e.pessoa}</div>
+      <div class="meta"><strong>Previsão:</strong> ${e.data_prevista_retorno}</div>`;
+    box.appendChild(div);
+  }
+}
+
+// CADASTRAR
+async function getOrCreatePessoa(nome) {
+  nome = nome.trim();
+  if (!nome) return null;
+  const { data, error } = await sb.from('pessoas').select('id').eq('nome', nome).limit(1);
+  if (error) throw error;
+  if (data && data.length) return data[0].id;
+  const { data: ins, error: e2 } = await sb.from('pessoas').insert({ nome }).select('id').single();
+  if (e2) throw e2;
+  return ins.id;
+}
+document.getElementById('cad-save').addEventListener('click', async () => {
+  const msgBox = document.getElementById('cad-msg'); msgBox.innerHTML = '';
+  const titulo = document.getElementById('cad-titulo').value.trim();
+  if (!titulo) { alert('Informe o título.'); return; }
+  try {
+    const volumeData = {
+      titulo_volume: titulo,
+      autor_principal: document.getElementById('cad-autores').value.trim(),
+      cidade: document.getElementById('cad-cidade').value.trim(),
+      editora: document.getElementById('cad-editora').value.trim(),
+      ano: document.getElementById('cad-ano').value.trim(),
+      formato: document.getElementById('cad-formato').value
+    };
+    const { data: vol, error: eVol } = await sb.from('volumes').insert(volumeData).select('id').single();
+    if (eVol) throw new Error('Erro ao criar volume: ' + eVol.message);
+
+    const textoData = {
+      volume_id: vol.id, titulo: titulo,
+      edicao: document.getElementById('cad-edicao').value.trim(),
+      cidade: volumeData.cidade, editora: volumeData.editora, ano: volumeData.ano,
+      colecao: document.getElementById('cad-colecao').value.trim(),
+      tema_geral: document.getElementById('cad-tema-geral').value.trim(),
+      formato: volumeData.formato
+    };
+    const { data: txt, error: eTxt } = await sb.from('textos').insert(textoData).select('id').single();
+    if (eTxt) throw new Error('Erro ao criar texto: ' + eTxt.message);
+
+    const { error: eVt } = await sb.from('volumes_textos').insert({ volume_id: vol.id, texto_id: txt.id });
+    if (eVt) throw new Error('Erro ao vincular volume/texto: ' + eVt.message);
+
+    const autores = document.getElementById('cad-autores').value.split(';').map(s => s.trim()).filter(Boolean);
+    for (const a of autores) {
+      const pid = await getOrCreatePessoa(a);
+      if (pid) {
+        const { error: eRel } = await sb.from('textos_pessoas').insert({ texto_id: txt.id, pessoa_id: pid, papel: 'autor' });
+        if (eRel) throw new Error('Erro ao vincular autor: ' + eRel.message);
+      }
+    }
+    const tradutores = document.getElementById('cad-tradutores').value.split(';').map(s => s.trim()).filter(Boolean);
+    for (const t of tradutores) {
+      const pid = await getOrCreatePessoa(t);
+      if (pid) {
+        const { error: eRel } = await sb.from('textos_pessoas').insert({ texto_id: txt.id, pessoa_id: pid, papel: 'tradutor' });
+        if (eRel) throw new Error('Erro ao vincular tradutor: ' + eRel.message);
+      }
+    }
+
+    const temaGeral = document.getElementById('cad-tema-geral').value.trim();
+    if (temaGeral) {
+      const { error: eTg } = await sb.from('temas').insert({ texto_id: txt.id, tema: temaGeral, tipo: 'geral' });
+      if (eTg) throw new Error('Erro ao inserir tema geral: ' + eTg.message);
+    }
+    const temasEsp = document.getElementById('cad-temas-esp').value.split(';').map(s => s.trim()).filter(Boolean);
+    for (const te of temasEsp) {
+      const { error: eTe } = await sb.from('temas').insert({ texto_id: txt.id, tema: te, tipo: 'especifico' });
+      if (eTe) throw new Error('Erro ao inserir tema específico: ' + eTe.message);
+    }
+
+    msgBox.innerHTML = `<div class="success-msg">Livro cadastrado! Volume ID: ${vol.id} — Texto ID: ${txt.id}</div>`;
+    ['cad-titulo','cad-autores','cad-tradutores','cad-edicao','cad-cidade','cad-editora','cad-ano','cad-colecao','cad-tema-geral','cad-temas-esp'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('cad-formato').value = 'Livro';
+  } catch (err) {
+    msgBox.innerHTML = `<div class="error-msg">${err.message}</div>`; console.error(err);
+  }
+});
+
+loadEmprestimos();
+</script>
+</body>
+</html>
