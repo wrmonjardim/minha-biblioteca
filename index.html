@@ -1,6 +1,3 @@
-https://exrtszwgvqlfirbcemqv.supabase.co
-
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -10,23 +7,16 @@ https://exrtszwgvqlfirbcemqv.supabase.co
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   :root {
-    --papel: #f4ecd8;
-    --madeira: #3e2723;
-    --madeira-clara: #5d4037;
-    --dourado: #c9a227;
-    --bordo: #6d1a1a;
-    --tinta: #2b2118;
+    --papel: #f4ecd8; --madeira: #3e2723; --madeira-clara: #5d4037;
+    --dourado: #c9a227; --bordo: #6d1a1a; --tinta: #2b2118;
   }
   * { box-sizing: border-box; }
   body {
-    font-family: Georgia, 'Times New Roman', serif;
-    margin: 0;
-    padding: 0;
+    font-family: Georgia, 'Times New Roman', serif; margin: 0; padding: 0;
     background: var(--papel);
     background-image: radial-gradient(circle at top, #fbf6e9 0%, #e8dcc2 100%);
     color: var(--tinta);
   }
-
   header.hero {
     position: relative;
     background:
@@ -40,111 +30,31 @@ https://exrtszwgvqlfirbcemqv.supabase.co
     background-repeat: no-repeat;
     background-position: center, 2% 35%, 20% 35%, 38% 35%, 56% 35%, 74% 35%, 96% 35%;
     background-size: cover, 150px auto, 150px auto, 150px auto, 150px auto, 150px auto, 150px auto;
-    border-bottom: 4px solid var(--dourado);
-    padding: 28px 16px 22px;
-    text-align: center;
-    color: #f4ecd8;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    border-bottom: 4px solid var(--dourado); padding: 28px 16px 22px;
+    text-align: center; color: #f4ecd8; box-shadow: 0 4px 12px rgba(0,0,0,0.3);
   }
-  header.hero h1 {
-    margin: 0 0 6px;
-    font-size: 1.9rem;
-    letter-spacing: 1px;
-    text-shadow: 1px 1px 3px rgba(0,0,0,0.6);
-    position: relative;
-  }
-  header.hero p {
-    margin: 0;
-    font-style: italic;
-    color: #e8dcc2;
-    font-size: 0.95rem;
-    position: relative;
-  }
-
-  .estante {
-    display: flex;
-    justify-content: center;
-    align-items: flex-end;
-    gap: 6px;
-    padding: 20px 12px 0;
-    margin: 0 auto;
-    max-width: 900px;
-    overflow-x: auto;
-  }
-  .lombada {
-    width: 38px;
-    min-height: 160px;
-    border-radius: 4px 4px 0 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 6px 2px;
-    box-shadow: inset -3px 0 6px rgba(0,0,0,0.25), 2px 2px 6px rgba(0,0,0,0.35);
-    flex-shrink: 0;
-  }
-  .lombada span {
-    writing-mode: vertical-rl;
-    transform: rotate(180deg);
-    font-size: 0.66rem;
-    font-weight: bold;
-    color: #fdf6e3;
-    text-align: center;
-    line-height: 1.1;
-    letter-spacing: 0.5px;
-  }
-  .prateleira {
-    max-width: 900px;
-    height: 16px;
-    margin: 0 auto 24px;
-    background: linear-gradient(180deg, var(--madeira-clara), var(--madeira));
-    border-top: 3px solid var(--dourado);
-    border-radius: 2px;
-    box-shadow: 0 4px 8px rgba(0,0,0,0.35);
-  }
-
+  header.hero h1 { margin: 0 0 6px; font-size: 1.9rem; letter-spacing: 1px; text-shadow: 1px 1px 3px rgba(0,0,0,0.6); position: relative; }
+  header.hero p { margin: 0; font-style: italic; color: #e8dcc2; font-size: 0.95rem; position: relative; }
+  .estante { display: flex; justify-content: center; align-items: flex-end; gap: 6px; padding: 20px 12px 0; margin: 0 auto; max-width: 900px; overflow-x: auto; }
+  .lombada { width: 38px; min-height: 160px; border-radius: 4px 4px 0 0; display: flex; align-items: center; justify-content: center; padding: 6px 2px; box-shadow: inset -3px 0 6px rgba(0,0,0,0.25), 2px 2px 6px rgba(0,0,0,0.35); flex-shrink: 0; }
+  .lombada span { writing-mode: vertical-rl; transform: rotate(180deg); font-size: 0.66rem; font-weight: bold; color: #fdf6e3; text-align: center; line-height: 1.1; letter-spacing: 0.5px; }
+  .prateleira { max-width: 900px; height: 16px; margin: 0 auto 24px; background: linear-gradient(180deg, var(--madeira-clara), var(--madeira)); border-top: 3px solid var(--dourado); border-radius: 2px; box-shadow: 0 4px 8px rgba(0,0,0,0.35); }
   main { max-width: 960px; margin: 0 auto; padding: 0 16px 40px; }
   .tabs { display: flex; gap: 8px; margin: 16px 0; flex-wrap: wrap; }
-  .tab {
-    padding: 8px 18px;
-    border: 1px solid var(--madeira);
-    background: #fffaf0;
-    border-radius: 6px;
-    cursor: pointer;
-    font-family: inherit;
-    font-size: 0.9rem;
-    color: var(--madeira);
-  }
+  .tab { padding: 8px 18px; border: 1px solid var(--madeira); background: #fffaf0; border-radius: 6px; cursor: pointer; font-family: inherit; font-size: 0.9rem; color: var(--madeira); }
   .tab.active { background: var(--bordo); color: #fffaf0; border-color: var(--bordo); }
-  input, button, select, textarea {
-    font-family: inherit;
-    font-size: 0.95rem;
-    padding: 8px 12px;
-    border-radius: 6px;
-    border: 1px solid #b8a98a;
-    background: #fffdf7;
-    color: var(--tinta);
-  }
+  input, button, select, textarea { font-family: inherit; font-size: 0.95rem; padding: 8px 12px; border-radius: 6px; border: 1px solid #b8a98a; background: #fffdf7; color: var(--tinta); }
   button { background: var(--bordo); color: #fffaf0; border: none; cursor: pointer; }
   button:hover { background: #8a2222; }
+  button:disabled { opacity: 0.6; cursor: not-allowed; }
   button.secondary { background: #d9cbb0; color: var(--tinta); }
   button.small { padding: 4px 8px; font-size: 0.8rem; }
-  .search-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 8px;
-    margin-bottom: 16px;
-  }
+  button.danger { background: #991b1b; }
+  .search-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; margin-bottom: 16px; }
   .search-grid .full { grid-column: 1 / -1; display: flex; gap: 8px; }
   .search-grid .full input { flex: 1; }
   .field-label { font-size: 0.78rem; color: #5a4a3a; display: block; margin-bottom: 2px; }
-  .card {
-    background: #fffdf7;
-    border: 1px solid #d8c9a8;
-    border-radius: 10px;
-    padding: 16px;
-    margin-bottom: 12px;
-    box-shadow: 0 2px 5px rgba(62,39,35,0.12);
-  }
+  .card { background: #fffdf7; border: 1px solid #d8c9a8; border-radius: 10px; padding: 16px; margin-bottom: 12px; box-shadow: 0 2px 5px rgba(62,39,35,0.12); }
   .card h3 { margin: 0 0 8px; font-size: 1.05rem; color: var(--bordo); }
   .meta { font-size: 0.85rem; color: #5a4a3a; margin: 2px 0; }
   .tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
@@ -157,6 +67,7 @@ https://exrtszwgvqlfirbcemqv.supabase.co
   #loading { text-align: center; color: #7a6a5a; padding: 16px; }
   .success-msg { background: #dff0d8; color: #2f5d2f; padding: 12px; border-radius: 8px; margin-bottom: 12px; border: 1px solid #a8d08d; }
   .error-msg { background: #f8d7da; color: #7a1f24; padding: 12px; border-radius: 8px; margin-bottom: 12px; border: 1px solid #e6a0a6; }
+  .warn-msg { background: #fff3cd; color: #664d03; padding: 12px; border-radius: 8px; margin-bottom: 12px; border: 1px solid #ffecb5; }
 </style>
 </head>
 <body>
@@ -183,6 +94,7 @@ https://exrtszwgvqlfirbcemqv.supabase.co
   <button class="tab" data-tab="emprestimos">Empréstimos</button>
   <button class="tab" data-tab="atrasados">Atrasados</button>
   <button class="tab" data-tab="cadastrar">Cadastrar</button>
+  <button class="tab" data-tab="editar">Editar / Excluir</button>
 </div>
 
 <div id="tab-buscar">
@@ -191,22 +103,10 @@ https://exrtszwgvqlfirbcemqv.supabase.co
       <input id="search-input" placeholder="Buscar por título (ou qualquer campo)...">
       <button id="search-btn">Buscar</button>
     </div>
-    <div>
-      <label class="field-label" for="filter-autor">Autor</label>
-      <input id="filter-autor" placeholder="Ex.: Marx ou Greg Palast">
-    </div>
-    <div>
-      <label class="field-label" for="filter-editora">Editora</label>
-      <input id="filter-editora" placeholder="Ex.: Boitempo">
-    </div>
-    <div>
-      <label class="field-label" for="filter-tema">Tema</label>
-      <input id="filter-tema" placeholder="Ex.: Filosofia">
-    </div>
-    <div>
-      <label class="field-label" for="filter-ano">Ano</label>
-      <input id="filter-ano" placeholder="Ex.: 2013">
-    </div>
+    <div><label class="field-label" for="filter-autor">Autor</label><input id="filter-autor" placeholder="Ex.: Marx ou Greg Palast"></div>
+    <div><label class="field-label" for="filter-editora">Editora</label><input id="filter-editora" placeholder="Ex.: Boitempo"></div>
+    <div><label class="field-label" for="filter-tema">Tema</label><input id="filter-tema" placeholder="Ex.: Filosofia"></div>
+    <div><label class="field-label" for="filter-ano">Ano</label><input id="filter-ano" placeholder="Ex.: 2013"></div>
     <div>
       <label class="field-label" for="filter-modo">Modo do campo principal</label>
       <select id="filter-modo">
@@ -263,7 +163,52 @@ https://exrtszwgvqlfirbcemqv.supabase.co
     <button id="cad-save">Cadastrar livro</button>
   </div>
 </div>
+
+<div id="tab-editar" style="display:none">
+  <div class="card">
+    <h3>Localizar livro para editar ou excluir</h3>
+    <div class="form-row">
+      <input id="edit-search" placeholder="Digite parte do título...">
+      <button id="edit-search-btn">Buscar</button>
+    </div>
+    <div id="edit-list"></div>
+  </div>
+  <div id="edit-form-container" style="display:none">
+    <div class="card">
+      <h3>Editando texto ID <span id="edit-id-label"></span></h3>
+      <div id="edit-msg"></div>
+      <div class="form-row"><label>Título</label><input id="ed-titulo"></div>
+      <div class="form-row"><label>Autor(es)</label><input id="ed-autores" placeholder="Separados por ;"></div>
+      <div class="form-row"><label>Tradutor(es)</label><input id="ed-tradutores" placeholder="Separados por ;"></div>
+      <div class="form-row"><label>Edição</label><input id="ed-edicao"></div>
+      <div class="form-row"><label>Cidade</label><input id="ed-cidade"></div>
+      <div class="form-row"><label>Editora</label><input id="ed-editora"></div>
+      <div class="form-row"><label>Ano</label><input id="ed-ano"></div>
+      <div class="form-row"><label>Coleção</label><input id="ed-colecao"></div>
+      <div class="form-row"><label>Tema geral</label><input id="ed-tema-geral"></div>
+      <div class="form-row"><label>Temas específicos</label><input id="ed-temas-esp" placeholder="Separados por ;"></div>
+      <div class="form-row"><label>Formato</label>
+        <select id="ed-formato">
+          <option value="Livro">Livro</option>
+          <option value="Vinil">Vinil</option>
+          <option value="CD">CD</option>
+          <option value="Digital">Digital</option>
+          <option value="Revista">Revista</option>
+          <option value="Cópia encadernada">Cópia encadernada</option>
+          <option value="Cópia não encadernada">Cópia não encadernada</option>
+          <option value="Outro">Outro</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <button id="ed-save">Salvar alterações</button>
+        <button id="ed-delete" class="danger">Excluir registro</button>
+        <button id="ed-cancel" class="secondary">Cancelar</button>
+      </div>
+    </div>
+  </div>
+</div>
 </main>
+
 
 <script>
 const SUPABASE_URL = 'https://exrtszwgvqlfirbcemqv.supabase.co';
@@ -272,6 +217,7 @@ const { createClient } = supabase;
 const sb = createClient(SUPABASE_URL, SUPABASE_KEY);
 
 let currentTab = 'buscar';
+let editingTextoId = null;
 
 document.querySelectorAll('.tab').forEach(btn => {
   btn.addEventListener('click', () => {
@@ -285,7 +231,7 @@ document.querySelectorAll('.tab').forEach(btn => {
   });
 });
 
-// ---------- BUSCA COM FILTROS (CORRIGIDA) ----------
+// ---------- BUSCA ----------
 async function search() {
   const q = document.getElementById('search-input').value.trim();
   const autor = document.getElementById('filter-autor').value.trim();
@@ -293,68 +239,45 @@ async function search() {
   const tema = document.getElementById('filter-tema').value.trim();
   const ano = document.getElementById('filter-ano').value.trim();
   const modo = document.getElementById('filter-modo').value;
-
   const box = document.getElementById('search-results');
   box.innerHTML = '<div id="loading">Buscando...</div>';
-
   if (!q && !autor && !editora && !tema && !ano) {
-    box.innerHTML = '<div class="empty">Digite ao menos um filtro (título, autor, editora, tema ou ano).</div>';
-    return;
+    box.innerHTML = '<div class="empty">Digite ao menos um filtro.</div>'; return;
   }
-
   try {
     let idsPermitidos = null;
-
-    // 1. Filtro por AUTOR (partes do nome em qualquer ordem)
     if (autor) {
       const partes = autor.split(/[,\s]+/).filter(Boolean);
       let pessoasQuery = sb.from('pessoas').select('id');
-      for (const parte of partes) {
-        pessoasQuery = pessoasQuery.ilike('nome', `%${parte}%`);
-      }
+      for (const parte of partes) pessoasQuery = pessoasQuery.ilike('nome', `%${parte}%`);
       const { data: pessoas, error: e2 } = await pessoasQuery;
       if (e2) throw e2;
-
       const pids = (pessoas || []).map(p => p.id);
       let idsPorAutor = new Set();
       if (pids.length) {
         for (let i = 0; i < pids.length; i += 100) {
           const bloco = pids.slice(i, i + 100);
-          const { data: tp, error: e3 } = await sb.from('textos_pessoas')
-            .select('texto_id').in('pessoa_id', bloco);
+          const { data: tp, error: e3 } = await sb.from('textos_pessoas').select('texto_id').in('pessoa_id', bloco);
           if (e3) throw e3;
           (tp || []).forEach(x => idsPorAutor.add(x.texto_id));
         }
       }
       idsPermitidos = idsPorAutor;
     }
-
-    // 2. Filtro por TEMA
     if (tema) {
-      const { data: temas, error: e4 } = await sb.from('temas')
-        .select('texto_id').ilike('tema', `%${tema}%`);
+      const { data: temas, error: e4 } = await sb.from('temas').select('texto_id').ilike('tema', `%${tema}%`);
       if (e4) throw e4;
       const idsPorTema = new Set((temas || []).map(x => x.texto_id));
-      if (idsPermitidos === null) {
-        idsPermitidos = idsPorTema;
-      } else {
-        idsPermitidos = new Set([...idsPermitidos].filter(id => idsPorTema.has(id)));
-      }
+      if (idsPermitidos === null) idsPermitidos = idsPorTema;
+      else idsPermitidos = new Set([...idsPermitidos].filter(id => idsPorTema.has(id)));
     }
-
-    // 3. Consulta final em textos
     if (idsPermitidos !== null) {
       const lista = [...idsPermitidos];
-      if (!lista.length) {
-        box.innerHTML = '<div class="empty">Nenhum resultado com esses filtros.</div>';
-        return;
-      }
+      if (!lista.length) { box.innerHTML = '<div class="empty">Nenhum resultado com esses filtros.</div>'; return; }
       let textosFinais = [];
       for (let i = 0; i < lista.length; i += 200) {
         const bloco = lista.slice(i, i + 200);
-        let qBloco = sb.from('textos')
-          .select('id, titulo, editora, ano, volume_id, tema_geral')
-          .in('id', bloco);
+        let qBloco = sb.from('textos').select('id, titulo, editora, ano, volume_id, tema_geral').in('id', bloco);
         if (q) {
           if (modo === 'titulo') qBloco = qBloco.ilike('titulo', `%${q}%`);
           else qBloco = qBloco.or(`titulo.ilike.%${q}%,editora.ilike.%${q}%,tema_geral.ilike.%${q}%`);
@@ -368,8 +291,6 @@ async function search() {
       renderResultados(textosFinais, box);
       return;
     }
-
-    // 4. Sem filtro de autor/tema
     let textosQuery = sb.from('textos').select('id, titulo, editora, ano, volume_id, tema_geral');
     if (q) {
       if (modo === 'titulo') textosQuery = textosQuery.ilike('titulo', `%${q}%`);
@@ -377,11 +298,9 @@ async function search() {
     }
     if (editora) textosQuery = textosQuery.ilike('editora', `%${editora}%`);
     if (ano) textosQuery = textosQuery.ilike('ano', `%${ano}%`);
-
     const { data: textosBase, error: e1 } = await textosQuery.limit(200);
     if (e1) throw e1;
     renderResultados(textosBase || [], box);
-
   } catch (err) {
     box.innerHTML = '<div class="empty">Erro na busca. Verifique as permissões (RLS) no Supabase.</div>';
     console.error(err);
@@ -389,19 +308,14 @@ async function search() {
 }
 
 async function renderResultados(lista, box) {
-  if (!lista.length) {
-    box.innerHTML = '<div class="empty">Nenhum resultado com esses filtros.</div>';
-    return;
-  }
+  if (!lista.length) { box.innerHTML = '<div class="empty">Nenhum resultado com esses filtros.</div>'; return; }
   box.innerHTML = '';
   const limite = 100;
   for (const t of lista.slice(0, limite)) {
-    const { data: rels } = await sb.from('textos_pessoas')
-      .select('papel, pessoas(nome)').eq('texto_id', t.id);
+    const { data: rels } = await sb.from('textos_pessoas').select('papel, pessoas(nome)').eq('texto_id', t.id);
     const autores = (rels || []).filter(r => r.papel === 'autor').map(r => r.pessoas?.nome).filter(Boolean);
     const tradutores = (rels || []).filter(r => r.papel === 'tradutor').map(r => r.pessoas?.nome).filter(Boolean);
     const { data: temasTxt } = await sb.from('temas').select('tema').eq('texto_id', t.id);
-
     const div = document.createElement('div');
     div.className = 'card';
     div.innerHTML = `
@@ -415,12 +329,12 @@ async function renderResultados(lista, box) {
     box.appendChild(div);
   }
   if (lista.length > limite) {
-    const more = document.createElement('div');
-    more.className = 'empty';
+    const more = document.createElement('div'); more.className = 'empty';
     more.textContent = `Mostrando ${limite} de ${lista.length} resultados. Refine os filtros.`;
     box.appendChild(more);
   }
 }
+
 
 document.getElementById('search-btn').addEventListener('click', search);
 document.getElementById('search-input').addEventListener('keydown', e => { if (e.key === 'Enter') search(); });
@@ -428,7 +342,7 @@ document.getElementById('search-input').addEventListener('keydown', e => { if (e
   document.getElementById(id).addEventListener('keydown', e => { if (e.key === 'Enter') search(); });
 });
 
-// EMPRÉSTIMOS
+// ---------- EMPRÉSTIMOS ----------
 async function loadEmprestimos() {
   const box = document.getElementById('emp-list');
   box.innerHTML = '<div id="loading">Carregando...</div>';
@@ -471,7 +385,7 @@ document.getElementById('emp-add').addEventListener('click', async () => {
   loadEmprestimos();
 });
 
-// ATRASADOS
+// ---------- ATRASADOS ----------
 async function loadAtrasados() {
   const box = document.getElementById('atrasados-list');
   box.innerHTML = '<div id="loading">Carregando...</div>';
@@ -491,7 +405,7 @@ async function loadAtrasados() {
   }
 }
 
-// CADASTRAR
+// ---------- PESSOAS (auxiliar) ----------
 async function getOrCreatePessoa(nome) {
   nome = nome.trim();
   if (!nome) return null;
@@ -502,16 +416,34 @@ async function getOrCreatePessoa(nome) {
   if (e2) throw e2;
   return ins.id;
 }
+
+
+// ---------- CADASTRAR ----------
 document.getElementById('cad-save').addEventListener('click', async () => {
-  const msgBox = document.getElementById('cad-msg'); msgBox.innerHTML = '';
+  const btn = document.getElementById('cad-save');
+  const msgBox = document.getElementById('cad-msg');
+  msgBox.innerHTML = '';
   const titulo = document.getElementById('cad-titulo').value.trim();
   if (!titulo) { alert('Informe o título.'); return; }
+  if (btn.disabled) return;
+  btn.disabled = true;
   try {
+    const editoraVal = document.getElementById('cad-editora').value.trim();
+    let dupQuery = sb.from('textos').select('id, titulo, editora, ano').ilike('titulo', titulo);
+    if (editoraVal) dupQuery = dupQuery.ilike('editora', editoraVal);
+    const { data: dups, error: eDup } = await dupQuery.limit(5);
+    if (eDup) throw eDup;
+    if (dups && dups.length) {
+      const lista = dups.map(d => `• ${d.titulo}${d.editora ? ' — ' + d.editora : ''}${d.ano ? ' (' + d.ano + ')' : ''}`).join('\n');
+      const prosseguir = confirm(`Já existe(m) registro(s) com esse título:\n\n${lista}\n\nDeseja cadastrar mesmo assim (ex.: um segundo exemplar)?`);
+      if (!prosseguir) { btn.disabled = false; return; }
+    }
+
     const volumeData = {
       titulo_volume: titulo,
       autor_principal: document.getElementById('cad-autores').value.trim(),
       cidade: document.getElementById('cad-cidade').value.trim(),
-      editora: document.getElementById('cad-editora').value.trim(),
+      editora: editoraVal,
       ano: document.getElementById('cad-ano').value.trim(),
       formato: document.getElementById('cad-formato').value
     };
@@ -564,7 +496,190 @@ document.getElementById('cad-save').addEventListener('click', async () => {
     ['cad-titulo','cad-autores','cad-tradutores','cad-edicao','cad-cidade','cad-editora','cad-ano','cad-colecao','cad-tema-geral','cad-temas-esp'].forEach(id => document.getElementById(id).value = '');
     document.getElementById('cad-formato').value = 'Livro';
   } catch (err) {
-    msgBox.innerHTML = `<div class="error-msg">${err.message}</div>`; console.error(err);
+    msgBox.innerHTML = `<div class="error-msg">${err.message}</div>`;
+    console.error(err);
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+
+// ---------- EDITAR / EXCLUIR ----------
+function renderResultadosEdicao(lista, box) {
+  if (!lista.length) { box.innerHTML = '<div class="empty">Nenhum resultado com esses filtros.</div>'; return; }
+  box.innerHTML = '';
+  for (const t of lista) {
+    const div = document.createElement('div'); div.className = 'card';
+    div.innerHTML = `
+      <h3>${t.titulo || '(sem título)'}</h3>
+      <div class="meta"><strong>Editora:</strong> ${t.editora || '-'}${t.ano ? ', ' + t.ano : ''}</div>
+      <div class="meta"><strong>Volume ID:</strong> ${t.volume_id} — <strong>Texto ID:</strong> ${t.id}</div>
+      <button class="small" onclick="abrirEdicao(${t.id})">Editar</button>`;
+    box.appendChild(div);
+  }
+}
+
+async function buscarParaEdicao() {
+  const termo = document.getElementById('edit-search').value.trim();
+  const box = document.getElementById('edit-list');
+  box.innerHTML = '<div id="loading">Buscando...</div>';
+  if (!termo) { box.innerHTML = '<div class="empty">Digite parte do título, autor ou editora.</div>'; return; }
+
+  try {
+    let idsPermitidos = null;
+
+    // 1. Busca em textos por título ou editora
+    const { data: textosBase, error: e1 } = await sb.from('textos')
+      .select('id, titulo, editora, ano, volume_id')
+      .or(`titulo.ilike.%${termo}%,editora.ilike.%${termo}%`)
+      .limit(200);
+    if (e1) throw e1;
+    let ids = new Set((textosBase || []).map(t => t.id));
+
+    // 2. Busca em pessoas (autor/tradutor) — soma os textos encontrados
+    const partes = termo.split(/[,\s]+/).filter(Boolean);
+    let pessoasQuery = sb.from('pessoas').select('id');
+    for (const parte of partes) pessoasQuery = pessoasQuery.ilike('nome', `%${parte}%`);
+    const { data: pessoas, error: e2 } = await pessoasQuery.limit(100);
+    if (e2) throw e2;
+
+    const pids = (pessoas || []).map(p => p.id);
+    if (pids.length) {
+      for (let i = 0; i < pids.length; i += 100) {
+        const bloco = pids.slice(i, i + 100);
+        const { data: tp, error: e3 } = await sb.from('textos_pessoas').select('texto_id').in('pessoa_id', bloco);
+        if (e3) throw e3;
+        (tp || []).forEach(x => ids.add(x.texto_id));
+      }
+    }
+
+    if (!ids.size) { box.innerHTML = '<div class="empty">Nenhum resultado.</div>'; return; }
+
+    // 3. Busca os textos finais (título, editora, ano, volume_id)
+    const listaIds = [...ids];
+    let textosFinais = [];
+    for (let i = 0; i < listaIds.length; i += 200) {
+      const bloco = listaIds.slice(i, i + 200);
+      const { data, error: e4 } = await sb.from('textos')
+        .select('id, titulo, editora, ano, volume_id').in('id', bloco);
+      if (e4) throw e4;
+      textosFinais = textosFinais.concat(data || []);
+    }
+
+    renderResultadosEdicao(textosFinais, box);
+  } catch (err) {
+    box.innerHTML = '<div class="empty">Erro na busca.</div>';
+    console.error(err);
+  }
+}
+document.getElementById('edit-search-btn').addEventListener('click', buscarParaEdicao);
+document.getElementById('edit-search').addEventListener('keydown', e => { if (e.key === 'Enter') buscarParaEdicao(); });
+async function abrirEdicao(textoId) {
+  editingTextoId = textoId;
+  const msg = document.getElementById('edit-msg'); msg.innerHTML = '';
+  document.getElementById('edit-form-container').style.display = 'block';
+  document.getElementById('edit-id-label').textContent = textoId;
+
+  const { data: t, error } = await sb.from('textos').select('*').eq('id', textoId).single();
+  if (error) { msg.innerHTML = `<div class="error-msg">Erro ao carregar: ${error.message}</div>`; return; }
+
+  document.getElementById('ed-titulo').value = t.titulo || '';
+  document.getElementById('ed-edicao').value = t.edicao || '';
+  document.getElementById('ed-cidade').value = t.cidade || '';
+  document.getElementById('ed-editora').value = t.editora || '';
+  document.getElementById('ed-ano').value = t.ano || '';
+  document.getElementById('ed-colecao').value = t.colecao || '';
+  document.getElementById('ed-tema-geral').value = t.tema_geral || '';
+  document.getElementById('ed-formato').value = t.formato || 'Livro';
+
+  const { data: rels } = await sb.from('textos_pessoas').select('papel, pessoas(nome)').eq('texto_id', textoId);
+  const autores = (rels || []).filter(r => r.papel === 'autor').map(r => r.pessoas?.nome).filter(Boolean);
+  const tradutores = (rels || []).filter(r => r.papel === 'tradutor').map(r => r.pessoas?.nome).filter(Boolean);
+  document.getElementById('ed-autores').value = autores.join('; ');
+  document.getElementById('ed-tradutores').value = tradutores.join('; ');
+
+  const { data: temas } = await sb.from('temas').select('tema, tipo').eq('texto_id', textoId);
+  const esp = (temas || []).filter(x => x.tipo === 'especifico').map(x => x.tema);
+  document.getElementById('ed-temas-esp').value = esp.join('; ');
+}
+
+document.getElementById('ed-cancel').addEventListener('click', () => {
+  document.getElementById('edit-form-container').style.display = 'none';
+  editingTextoId = null;
+});
+
+document.getElementById('ed-save').addEventListener('click', async () => {
+  if (!editingTextoId) return;
+  const msg = document.getElementById('edit-msg'); msg.innerHTML = '';
+  try {
+    const titulo = document.getElementById('ed-titulo').value.trim();
+    if (!titulo) { alert('Informe o título.'); return; }
+
+    const { error: eTxt } = await sb.from('textos').update({
+      titulo: titulo,
+      edicao: document.getElementById('ed-edicao').value.trim(),
+      cidade: document.getElementById('ed-cidade').value.trim(),
+      editora: document.getElementById('ed-editora').value.trim(),
+      ano: document.getElementById('ed-ano').value.trim(),
+      colecao: document.getElementById('ed-colecao').value.trim(),
+      tema_geral: document.getElementById('ed-tema-geral').value.trim(),
+      formato: document.getElementById('ed-formato').value
+    }).eq('id', editingTextoId);
+    if (eTxt) throw eTxt;
+
+    const { data: txt } = await sb.from('textos').select('volume_id').eq('id', editingTextoId).single();
+    if (txt?.volume_id) {
+      await sb.from('volumes').update({ titulo_volume: titulo }).eq('id', txt.volume_id);
+    }
+
+    await sb.from('textos_pessoas').delete().eq('texto_id', editingTextoId);
+    const autores = document.getElementById('ed-autores').value.split(';').map(s => s.trim()).filter(Boolean);
+    for (const a of autores) {
+      const pid = await getOrCreatePessoa(a);
+      if (pid) await sb.from('textos_pessoas').insert({ texto_id: editingTextoId, pessoa_id: pid, papel: 'autor' });
+    }
+    const tradutores = document.getElementById('ed-tradutores').value.split(';').map(s => s.trim()).filter(Boolean);
+    for (const t of tradutores) {
+      const pid = await getOrCreatePessoa(t);
+      if (pid) await sb.from('textos_pessoas').insert({ texto_id: editingTextoId, pessoa_id: pid, papel: 'tradutor' });
+    }
+
+    await sb.from('temas').delete().eq('texto_id', editingTextoId);
+    const temaGeral = document.getElementById('ed-tema-geral').value.trim();
+    if (temaGeral) await sb.from('temas').insert({ texto_id: editingTextoId, tema: temaGeral, tipo: 'geral' });
+    const temasEsp = document.getElementById('ed-temas-esp').value.split(';').map(s => s.trim()).filter(Boolean);
+    for (const te of temasEsp) {
+      await sb.from('temas').insert({ texto_id: editingTextoId, tema: te, tipo: 'especifico' });
+    }
+
+    msg.innerHTML = '<div class="success-msg">Alterações salvas.</div>';
+    buscarParaEdicao();
+  } catch (err) {
+    msg.innerHTML = `<div class="error-msg">${err.message}</div>`;
+    console.error(err);
+  }
+});
+
+document.getElementById('ed-delete').addEventListener('click', async () => {
+  if (!editingTextoId) return;
+  if (!confirm('Excluir este registro (volume, texto e vínculos)? Esta ação não pode ser desfeita.')) return;
+  const msg = document.getElementById('edit-msg'); msg.innerHTML = '';
+  try {
+    const { data: txt } = await sb.from('textos').select('volume_id').eq('id', editingTextoId).single();
+    await sb.from('temas').delete().eq('texto_id', editingTextoId);
+    await sb.from('textos_pessoas').delete().eq('texto_id', editingTextoId);
+    await sb.from('volumes_textos').delete().eq('texto_id', editingTextoId);
+    await sb.from('textos').delete().eq('id', editingTextoId);
+    if (txt?.volume_id) {
+      await sb.from('volumes_textos').delete().eq('volume_id', txt.volume_id);
+      await sb.from('volumes').delete().eq('id', txt.volume_id);
+    }
+    document.getElementById('edit-form-container').style.display = 'none';
+    editingTextoId = null;
+    buscarParaEdicao();
+  } catch (err) {
+    msg.innerHTML = `<div class="error-msg">${err.message}</div>`;
+    console.error(err);
   }
 });
 
